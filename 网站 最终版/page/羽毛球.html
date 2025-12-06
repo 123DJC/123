@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽毛球世界 - 全民体育</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/01.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部进度条 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 头部导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo区域 -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-feather"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>羽毛球世界</h1>
+                        <p>全民体育 · 羽动人生</p>
+                    </div>
+                </div>
+
+                <!-- 导航菜单 -->
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link "><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="羽毛球.html" class="nav-link active"><i class="fas fa-feather-alt"></i> 羽毛球</a></li>
+                    <li><a href="篮球.html" class="nav-link"><i class="fas fa-basketball-ball"></i> 篮球</a></li>
+                    <li><a href="台球.html" class="nav-link"><i class="fas fa-circle"></i> 台球</a></li>
+                    <li><a href="排球.html" class="nav-link"><i class="fas fa-volleyball-ball"></i> 排球</a></li>
+                    <li><a href="足球.html" class="nav-link"><i class="fas fa-futbol"></i> 足球</a></li>
+                      <li><a href="../docs/sports-guide.pdf" class="nav-link"><i class="fas fa-file-pdf"></i> 报告 </a></li>
+                </ul>
+
+                <!-- 搜索和用户功能 -->
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索羽毛球资讯...">
+                    </div>
+                    <a href="登录.html">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-user"></i> 登录/注册
+                    </button>
+                    </a>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">羽动人生</h2>
+                <h3 class="hero-subtitle">感受羽毛球的速度与激情</h3>
+                <p class="hero-description">羽毛球不仅是一项运动，更是一种生活态度。在这里，了解羽毛球的历史，认识羽毛球明星，掌握最新赛事资讯。</p>
+                <div class="hero-buttons">
+                    <a href="#history" class="btn btn-hero">
+                        <i class="fas fa-history"></i> 了解历史
+                    </a>
+                    <a href="#stars" class="btn btn-hero-outline">
+                        <i class="fas fa-star"></i> 认识明星
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="羽毛球运动员">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <!-- 羽毛球历史部分 -->
+         <!-- 添加羽毛球飞行轨迹模拟 -->
+<section class="section" id="flight-simulator">
+    <div class="section-header">
+        <h2 class="section-title">羽毛球飞行模拟器</h2>
+        <p class="section-subtitle">拖动调节角度和力度，观察羽毛球飞行轨迹</p>
+        <div class="title-decoration"></div>
+    </div>
+
+    <div class="simulator-container">
+        <div class="simulator-canvas">
+            <canvas id="shuttleCanvas" width="800" height="400"></canvas>
+            <div class="court-overlay">
+                <div class="net-line"></div>
+                <div class="service-line"></div>
+                <div class="boundary-line"></div>
+            </div>
+        </div>
+        
+        <div class="simulator-controls">
+            <div class="control-group">
+                <label for="angleControl">击球角度: <span id="angleValue">45°</span></label>
+                <input type="range" id="angleControl" min="10" max="80" value="45" class="control-slider">
+            </div>
+            
+            <div class="control-group">
+                <label for="powerControl">击球力度: <span id="powerValue">70%</span></label>
+                <input type="range" id="powerControl" min="30" max="100" value="70" class="control-slider">
+            </div>
+            
+            <div class="control-group">
+                <label for="spinControl">旋转类型:</label>
+                <div class="spin-buttons">
+                    <button class="spin-btn active" data-spin="flat">平击</button>
+                    <button class="spin-btn" data-spin="topspin">上旋</button>
+                    <button class="spin-btn" data-spin="slice">下旋</button>
+                </div>
+            </div>
+            
+            <button id="launchShuttle" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> 发射羽毛球
+            </button>
+            
+            <div class="trajectory-info">
+                <h4>飞行数据:</h4>
+                <p>最高点: <span id="maxHeight">--</span> m</p>
+                <p>飞行距离: <span id="distance">--</span> m</p>
+                <p>飞行时间: <span id="flightTime">--</span> s</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 添加声音探索区 -->
+<section class="section" id="sound-explorer">
+    <div class="section-header">
+        <h2 class="section-title">羽毛球声音博物馆</h2>
+        <p class="section-subtitle">点击感受不同击球声音的魅力</p>
+        <div class="title-decoration"></div>
+    </div>
+
+    <div class="sound-grid">
+        <div class="sound-card" data-sound="smash">
+            <div class="sound-visualizer">
+                <div class="sound-wave" style="animation-delay: 0s"></div>
+                <div class="sound-wave" style="animation-delay: 0.1s"></div>
+                <div class="sound-wave" style="animation-delay: 0.2s"></div>
+            </div>
+            <div class="sound-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>扣杀声</h3>
+            <p>清脆响亮的"啪"声</p>
+            <button class="play-sound-btn">
+                <i class="fas fa-play"></i> 播放声音
+            </button>
+        </div>
+        
+        <div class="sound-card" data-sound="net">
+            <div class="sound-visualizer">
+                <div class="sound-wave" style="animation-delay: 0s"></div>
+                <div class="sound-wave" style="animation-delay: 0.15s"></div>
+                <div class="sound-wave" style="animation-delay: 0.3s"></div>
+            </div>
+            <div class="sound-icon">
+                <i class="fas fa-wave-square"></i>
+            </div>
+            <h3>网前小球</h3>
+            <p>轻柔的"刷"声</p>
+            <button class="play-sound-btn">
+                <i class="fas fa-play"></i> 播放声音
+            </button>
+        </div>
+        
+        <div class="sound-card" data-sound="rally">
+            <div class="sound-visualizer">
+                <div class="sound-wave" style="animation-delay: 0s"></div>
+                <div class="sound-wave" style="animation-delay: 0.05s"></div>
+                <div class="sound-wave" style="animation-delay: 0.1s"></div>
+                <div class="sound-wave" style="animation-delay: 0.15s"></div>
+            </div>
+            <div class="sound-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <h3>多拍对抗</h3>
+            <p>节奏分明的"啪-啪-啪"声</p>
+            <button class="play-sound-btn">
+                <i class="fas fa-play"></i> 播放声音
+            </button>
+        </div>
+        
+        <div class="sound-card" data-sound="crowd">
+            <div class="sound-visualizer">
+                <div class="sound-wave" style="animation-delay: 0s"></div>
+                <div class="sound-wave" style="animation-delay: 0.2s"></div>
+                <div class="sound-wave" style="animation-delay: 0.4s"></div>
+            </div>
+            <div class="sound-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3>观众欢呼</h3>
+            <p>热烈的喝彩声浪</p>
+            <button class="play-sound-btn">
+                <i class="fas fa-play"></i> 播放声音
+            </button>
+        </div>
+    </div>
+    
+    <div class="sound-mixer">
+        <h4>声音混合器</h4>
+        <div class="mixer-controls">
+            <div class="mixer-slider">
+                <label>扣杀声 <span class="volume-value">50%</span></label>
+                <input type="range" class="volume-slider" data-sound="smash" value="50">
+            </div>
+            <div class="mixer-slider">
+                <label>网前声 <span class="volume-value">50%</span></label>
+                <input type="range" class="volume-slider" data-sound="net" value="50">
+            </div>
+            <div class="mixer-slider">
+                <label>对抗声 <span class="volume-value">50%</span></label>
+                <input type="range" class="volume-slider" data-sound="rally" value="50">
+            </div>
+            <div class="mixer-slider">
+                <label>欢呼声 <span class="volume-value">50%</span></label>
+                <input type="range" class="volume-slider" data-sound="crowd" value="50">
+            </div>
+        </div>
+        <button id="mixSounds" class="btn btn-primary">
+            <i class="fas fa-volume-up"></i> 混合播放
+        </button>
+    </div>
+</section>
+
+<!-- 添加光影艺术展 -->
+<section class="section" id="light-art">
+    <div class="section-header">
+        <h2 class="section-title">羽毛球光影艺术</h2>
+        <p class="section-subtitle">用光线描绘羽毛球的运动之美</p>
+        <div class="title-decoration"></div>
+    </div>
+
+    <div class="light-art-container">
+        <div class="light-canvas">
+            <div id="lightCanvas"></div>
+            <div class="light-controls">
+                <button id="drawSmash" class="light-btn">
+                    <i class="fas fa-draw-polygon"></i> 绘制扣杀轨迹
+                </button>
+                <button id="drawDrop" class="light-btn">
+                    <i class="fas fa-wave-square"></i> 绘制吊球弧线
+                </button>
+                <button id="drawRally" class="light-btn">
+                    <i class="fas fa-infinity"></i> 绘制多拍循环
+                </button>
+                <button id="clearCanvas" class="light-btn">
+                    <i class="fas fa-eraser"></i> 清除画布
+                </button>
+            </div>
+        </div>
+        
+        <div class="light-presets">
+            <h4>预设光影效果</h4>
+            <div class="preset-grid">
+                <div class="preset-item" data-preset="night">
+                    <div class="preset-preview" style="background: linear-gradient(45deg, #0f172a, #1e3a8a);">
+                        <div class="light-trail"></div>
+                    </div>
+                    <h5>星空轨迹</h5>
+                    <button class="apply-preset">应用效果</button>
+                </div>
+                
+                <div class="preset-item" data-preset="aurora">
+                    <div class="preset-preview" style="background: linear-gradient(45deg, #0c4a6e, #22d3ee);">
+                        <div class="light-trail aurora"></div>
+                    </div>
+                    <h5>极光之舞</h5>
+                    <button class="apply-preset">应用效果</button>
+                </div>
+                
+                <div class="preset-item" data-preset="sunset">
+                    <div class="preset-preview" style="background: linear-gradient(45deg, #7c2d12, #f97316);">
+                        <div class="light-trail sunset"></div>
+                    </div>
+                    <h5>落日余晖</h5>
+                    <button class="apply-preset">应用效果</button>
+                </div>
+                
+                <div class="preset-item" data-preset="neon">
+                    <div class="preset-preview" style="background: linear-gradient(45deg, #1e1b4b, #a855f7);">
+                        <div class="light-trail neon"></div>
+                    </div>
+                    <h5>霓虹幻影</h5>
+                    <button class="apply-preset">应用效果</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 添加羽毛动力学实验 -->
+<section class="section" id="dynamics-lab">
+    <div class="section-header">
+        <h2 class="section-title">羽毛动力学实验室</h2>
+        <p class="section-subtitle">探索空气动力学原理</p>
+        <div class="title-decoration"></div>
+    </div>
+
+    <div class="dynamics-lab-container">
+        <div class="experiment-area">
+            <div class="wind-tunnel">
+                <div class="wind-flow"></div>
+                <div class="shuttle-model" id="shuttleModel">
+                    <div class="shuttle-cork"></div>
+                    <div class="shuttle-feather feather-1"></div>
+                    <div class="shuttle-feather feather-2"></div>
+                    <div class="shuttle-feather feather-3"></div>
+                    <div class="shuttle-feather feather-4"></div>
+                </div>
+            </div>
+            
+            <div class="experiment-controls">
+                <div class="control-group">
+                    <label for="windSpeed">风速调节: <span id="windSpeedValue">5 m/s</span></label>
+                    <input type="range" id="windSpeed" min="0" max="20" value="5" class="control-slider">
+                </div>
+                
+                <div class="control-group">
+                    <label for="shuttleAngle">羽毛角度: <span id="shuttleAngleValue">45°</span></label>
+                    <input type="range" id="shuttleAngle" min="0" max="90" value="45" class="control-slider">
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="startWind" class="btn btn-primary">
+                        <i class="fas fa-wind"></i> 启动风洞
+                    </button>
+                    <button id="resetExperiment" class="btn">
+                        <i class="fas fa-redo"></i> 重置实验
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="experiment-data">
+            <div class="data-card">
+                <h4>空气阻力系数</h4>
+                <div class="data-value" id="dragCoefficient">0.47</div>
+                <div class="data-graph">
+                    <div class="graph-bar" style="width: 47%"></div>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <h4>升力效果</h4>
+                <div class="data-value" id="liftEffect">中等</div>
+                <div class="data-graph">
+                    <div class="graph-bar" style="width: 60%"></div>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <h4>稳定性指数</h4>
+                <div class="data-value" id="stabilityIndex">8.2/10</div>
+                <div class="data-graph">
+                    <div class="graph-bar" style="width: 82%"></div>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <h4>旋转影响</h4>
+                <div class="data-value" id="spinInfluence">显著</div>
+                <div class="data-graph">
+                    <div class="graph-bar" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 添加诗歌生成器 -->
+<section class="section" id="poetry-generator">
+    <div class="section-header">
+        <h2 class="section-title">羽毛球诗歌创作</h2>
+        <p class="section-subtitle">生成专属你的羽毛球诗句</p>
+        <div class="title-decoration"></div>
+    </div>
+
+    <div class="poetry-container">
+        <div class="poetry-input">
+            <div class="input-group">
+                <label for="moodSelect">选择心情:</label>
+                <select id="moodSelect" class="poetry-select">
+                    <option value="joyful">喜悦激昂</option>
+                    <option value="calm">平静从容</option>
+                    <option value="nostalgic">怀旧感伤</option>
+                    <option value="inspiring">励志向上</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="themeSelect">选择主题:</label>
+                <select id="themeSelect" class="poetry-select">
+                    <option value="victory">胜利时刻</option>
+                    <option value="training">训练时光</option>
+                    <option value="friendship">球场友谊</option>
+                    <option value="nature">运动之美</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="styleSelect">选择风格:</label>
+                <select id="styleSelect" class="poetry-select">
+                    <option value="classical">古典诗词</option>
+                    <option value="modern">现代诗歌</option>
+                    <option value="haiku">俳句短诗</option>
+                    <option value="free">自由体诗</option>
+                </select>
+            </div>
+            
+            <button id="generatePoem" class="btn btn-primary">
+                <i class="fas fa-magic"></i> 生成诗歌
+            </button>
+        </div>
+        
+        <div class="poetry-output">
+            <div class="poem-card">
+                <div class="poem-header">
+                    <h3 id="poemTitle">羽毛球之诗</h3>
+                    <button id="savePoem" class="btn-save">
+                        <i class="far fa-heart"></i> 收藏
+                    </button>
+                </div>
+                
+                <div class="poem-content" id="poemContent">
+                    <p>白羽如燕舞晴空，</p>
+                    <p>银线穿梭画彩虹。</p>
+                    <p>汗洒球场追日月，</p>
+                    <p>心随羽动乐无穷。</p>
+                </div>
+                
+                <div class="poem-meta">
+                    <span>生成时间: <span id="poemTime">--</span></span>
+                    <span>风格: <span id="poemStyle">--</span></span>
+                </div>
+            </div>
+            
+            <div class="poetry-history">
+                <h4>创作历史</h4>
+                <div class="history-list" id="poemHistory">
+                    <!-- 动态生成历史记录 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+         
+        <section id="history" class="section">
+            <div class="section-header">
+                <h2 class="section-title">羽毛球历史</h2>
+                <p class="section-subtitle">从起源到现代发展</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="history-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1873</div>
+                        <div class="timeline-content">
+                            <h3>羽毛球起源</h3>
+                            <p>现代羽毛球运动起源于19世纪的英国格洛斯特郡巴德明顿庄园。博福特公爵在自己的庄园里举办了一场游戏，这就是羽毛球运动最早的雏形。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1893</div>
+                        <div class="timeline-content">
+                            <h3>英国羽毛球协会成立</h3>
+                            <p>世界上第一个羽毛球协会——英国羽毛球协会成立，并制定了统一的比赛规则，羽毛球运动开始走向规范化。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1934</div>
+                        <div class="timeline-content">
+                            <h3>国际羽毛球联合会成立</h3>
+                            <p>国际羽毛球联合会（IBF）成立，总部设在伦敦，这标志着羽毛球运动正式成为国际性体育项目。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1992</div>
+                        <div class="timeline-content">
+                            <h3>成为奥运会项目</h3>
+                            <p>羽毛球在巴塞罗那奥运会上首次成为正式比赛项目，这极大地推动了羽毛球运动在全球的发展。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2006</div>
+                        <div class="timeline-content">
+                            <h3>规则改革</h3>
+                            <p>国际羽联实施21分制改革，使比赛节奏更快、更具观赏性，进一步提升了羽毛球的全球影响力。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-facts">
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <h3>全球普及</h3>
+                        <p>羽毛球在全球超过160个国家流行，特别是在亚洲和欧洲拥有广泛的爱好者。</p>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>顶级赛事</h3>
+                        <p>羽毛球世界锦标赛、汤姆斯杯、尤伯杯、苏迪曼杯和奥运会是羽毛球界最顶级的赛事。</p>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>速度最快</h3>
+                        <p>羽毛球是球拍类运动中球速最快的项目，最高时速可超过400公里/小时。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 热门羽毛球明星部分 -->
+        <section id="stars" class="section">
+            <div class="section-header">
+                <h2 class="section-title">热门羽毛球明星</h2>
+                <p class="section-subtitle">世界羽坛传奇与新生力量</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="stars-container">
+                <div class="star-card">
+                    <div class="star-image">
+                        <img src="../image/林丹.jpg" alt="林丹">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 中国
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">林丹</h3>
+                        <p class="star-title">"超级丹"</p>
+                        <p class="star-desc">首位羽毛球全满贯选手，两届奥运会男单金牌得主，五届世锦赛男单冠军，被誉为羽毛球史上最伟大的男子单打选手。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">20</span>
+                                <span class="stat-label">世界冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">2</span>
+                                <span class="stat-label">奥运金牌</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">66</span>
+                                <span class="stat-label">月世界第一</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="star-card">
+                    <div class="star-image">
+                        <img src="../image/李宗伟.jpg" alt="李宗伟">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 马来西亚
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">李宗伟</h3>
+                        <p class="star-title">"大马一哥"</p>
+                        <p class="star-desc">马来西亚羽毛球传奇，曾连续349周保持世界第一，创下历史纪录，三届奥运会银牌得主，技术全面，步伐灵活。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">349</span>
+                                <span class="stat-label">周世界第一</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">69</span>
+                                <span class="stat-label">公开赛冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">3</span>
+                                <span class="stat-label">奥运银牌</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="star-card">
+                    <div class="star-image">
+                        <img src="../image/安塞龙.jpg" alt="安赛龙">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 丹麦
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">安赛龙</h3>
+                        <p class="star-title">"丹麦金童"</p>
+                        <p class="star-desc">2020年东京奥运会男单金牌得主，2021年世锦赛冠军，欧洲羽毛球代表性人物，身材高大但技术细腻。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">1</span>
+                                <span class="stat-label">奥运金牌</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">2</span>
+                                <span class="stat-label">世锦赛冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">30+</span>
+                                <span class="stat-label">超级赛冠军</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="star-card">
+                    <div class="star-image">
+                        <img src="../image/陈雨菲.jpg" alt="陈雨菲">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 中国
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">陈雨菲</h3>
+                        <p class="star-title">"国羽一姐"</p>
+                        <p class="star-desc">2020年东京奥运会女单金牌得主，技术全面，战术意识出色，是中国女子羽毛球新生代的领军人物。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">1</span>
+                                <span class="stat-label">奥运金牌</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">1</span>
+                                <span class="stat-label">世锦赛奖牌</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">10+</span>
+                                <span class="stat-label">超级赛冠军</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 羽毛球技术特点 -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">羽毛球技术特点</h2>
+                <p class="section-subtitle">速度、力量与技巧的完美结合</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>高速运动</h3>
+                    <p>羽毛球是世界上最快的球拍运动，杀球时速可达400公里以上，对运动员的反应速度要求极高。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>灵活步伐</h3>
+                    <p>羽毛球需要快速的前后场移动和灵活的步法，优秀的步伐是羽毛球技术的基石。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>战术智慧</h3>
+                    <p>羽毛球不仅是体力的较量，更是智力的博弈，需要根据对手特点制定相应的战术策略。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>体能消耗</h3>
+                    <p>羽毛球比赛对运动员的心肺功能和耐力要求极高，一场高水平的比赛可消耗大量体能。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <!-- 表格部分 -->
+            <div class="footer-table">
+                <h3><i class="fas fa-table"></i> 负责人信息表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>班级</th>
+                            <th>羽毛球水平</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>202511076</td>
+                            <td>邓剑承</td>
+                            <td>机电02</td>
+                            
+                        </tr>
+                     
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <i class="fas fa-feather"></i>
+                    <span>羽毛球世界</span>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 全民体育 - 羽毛球世界. 保留所有权利.</p>
+                    <p>本网站内容仅供参考，部分图片来源于网络</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- 脚本 -->
+<script src="../js/01.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

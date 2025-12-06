@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体育导航 - 全民运动平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部进度条 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 头部导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo区域 -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>体育导航</h1>
+                        <p>全民运动 · 健康生活</p>
+                    </div>
+                </div>
+
+                <!-- 导航菜单 -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="page/羽毛球.html" class="nav-link"><i class="fas fa-feather-alt"></i> 羽毛球</a></li>
+                    <li><a href="page/篮球.html" class="nav-link"><i class="fas fa-basketball-ball"></i> 篮球</a></li>
+                    <li><a href="page/台球.html" class="nav-link"><i class="fas fa-circle"></i> 台球</a></li>
+                    <li><a href="page/排球.html" class="nav-link"><i class="fas fa-volleyball-ball"></i> 排球</a></li>
+                    <li><a href="page/足球.html" class="nav-link"><i class="fas fa-futbol"></i> 足球</a></li>
+                     <li><a href="../docs/sports-guide.pdf" class="nav-link"><i class="fas fa-file-pdf"></i> 报告 </a></li>
+                </ul>
+
+                <!-- 搜索和用户功能 -->
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索体育资讯...">
+                    </div>
+                    <a href="page/登录.html">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-user"></i> 登录/注册
+                    </button>
+                    </a>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">运动连接你我</h2>
+                <h3 class="hero-subtitle">探索六大热门体育项目的魅力</h3>
+                <p class="hero-description">体育不仅是身体的锻炼，更是精神的升华。在这里，您可以了解各项运动的独特魅力，学习专业知识，感受运动带来的快乐。</p>
+                <div class="hero-buttons">
+                    <a href="#sports" class="btn btn-hero">
+                        <i class="fas fa-play-circle"></i> 探索运动
+                    </a>
+                    <a href="#features" class="btn btn-hero-outline">
+                        <i class="fas fa-star"></i> 特色功能
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="image/体育运动.jpg" alt="体育运动员">
+                    <div class="image-overlay"></div>
+                    <div class="sports-icons">
+                        <div class="sport-icon basketball">
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                        <div class="sport-icon football">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="sport-icon badminton">
+                            <i class="fas fa-table-tennis-paddle-ball"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运动项目展示 -->
+    <section id="sports" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">热门体育项目</h2>
+                <p class="section-subtitle">选择您感兴趣的运动开始探索</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="sports-grid">
+                <a href="sports/badminton.html" class="sport-item">
+               
+               <div class="sport-icon-wrapper">
+                     <i class="fas fa-feather-alt"></i>
+                </div>
+                    <div class="sport-info">
+                        <h3>羽毛球</h3>
+                        <p>速度最快的球拍运动</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-bolt"></i> 最高时速400km/h
+                        </span>
+                    </div>
+                </a>
+
+                <a href="sports/basketball.html" class="sport-item">
+                    <div class="sport-icon-wrapper">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="sport-info">
+                        <h3>篮球</h3>
+                        <p>团队合作的典范</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-users"></i> 5v5团队对抗
+                        </span>
+                    </div>
+                </a>
+
+                <a href="sports/billiards.html" class="sport-item">
+                  
+<div class="sport-icon-wrapper">
+    <i class="fas fa-dot-circle"></i>
+</div>
+                    <div class="sport-info">
+                        <h3>台球</h3>
+                        <p>绅士运动，考验技巧与策略</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-brain"></i> 策略性运动
+                        </span>
+                    </div>
+                </a>
+
+                <a href="sports/volleyball.html" class="sport-item">
+                    <div class="sport-icon-wrapper">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                    <div class="sport-info">
+                        <h3>排球</h3>
+                        <p>隔网对抗，团队配合</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-ruler-vertical"></i> 网高2.43m
+                        </span>
+                    </div>
+                </a>
+
+                <a href="sports/football.html" class="sport-item">
+                    <div class="sport-icon-wrapper">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="sport-info">
+                        <h3>足球</h3>
+                        <p>世界第一运动</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-globe"></i> 35亿+球迷
+                        </span>
+                    </div>
+                </a>
+
+                <div class="sport-item coming-soon">
+                    <div class="sport-icon-wrapper">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="sport-info">
+                        <h3>更多项目</h3>
+                        <p>持续更新中...</p>
+                        <span class="sport-stats">
+                            <i class="fas fa-clock"></i> 敬请期待
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能 -->
+    <section id="features" class="section features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">网站特色功能</h2>
+                <p class="section-subtitle">为您提供全方位的运动体验</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>专业知识库</h3>
+                    <p>每个体育项目都有详细的规则介绍、技术要点和训练方法，帮助您系统学习。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>发展历史</h3>
+                    <p>了解各项运动的起源、发展历程和重要事件，感受体育文化的深厚底蕴。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>明星介绍</h3>
+                    <p>认识各领域的传奇运动员，了解他们的成长故事和辉煌成就。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>最新资讯</h3>
+                    <p>获取各大体育赛事的最新动态、比赛结果和新闻资讯。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运动数据统计 -->
+    <section class="section stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">运动数据一览</h2>
+                <p class="section-subtitle">数字背后的运动世界</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">400+</div>
+                    <div class="stat-label">km/h</div>
+                    <p>羽毛球最高时速</p>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number">35亿+</div>
+                    <div class="stat-label">全球球迷</div>
+                    <p>足球运动爱好者</p>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number">2.43m</div>
+                    <div class="stat-label">男子网高</div>
+                    <p>排球标准网高</p>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number">1891年</div>
+                    <div class="stat-label">诞生年份</div>
+                    <p>篮球发明时间</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门内容 -->
+    <section class="section popular-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">热门内容推荐</h2>
+                <p class="section-subtitle">不容错过的精彩内容</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="popular-content">
+                <div class="popular-main">
+                    <div class="popular-card main-card">
+                        <div class="popular-image">
+                            <img src="image/篮球.png" alt="篮球教学">
+                            <div class="popular-tag">热门教学</div>
+                        </div>
+                        <div class="popular-info">
+                            <h3>篮球基础技巧全解析</h3>
+                            <p>从运球、传球到投篮，系统学习篮球基础技术，适合初学者和希望提高技术的爱好者。</p>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 阅读时间: 8分钟</span>
+                                <span><i class="far fa-eye"></i> 1.2k浏览</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-side">
+                    <div class="side-item">
+                     
+                <div class="side-icon">
+                       <i class="fas fa-feather-alt"></i>
+                    </div>
+                        <div class="side-content">
+                            <h4>羽毛球步法训练指南</h4>
+                            <div class="side-meta">
+                                <span>羽毛球</span>
+                                <span>15分钟前</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-item">
+                        <div class="side-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="side-content">
+                            <h4>足球战术：4-4-2阵型解析</h4>
+                            <div class="side-meta">
+                                <span>足球</span>
+                                <span>1小时前</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-item">
+                        <div class="side-icon">
+                            <i class="fas fa-volleyball-ball"></i>
+                        </div>
+                        <div class="side-content">
+                            <h4>排球发球技术要点</h4>
+                            <div class="side-meta">
+                                <span>排球</span>
+                                <span>3小时前</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-item">
+                      
+<div class="side-icon">
+    <i class="fas fa-dot-circle"></i>
+</div>
+                        <div class="side-content">
+                            <h4>台球瞄准技巧详解</h4>
+                            <div class="side-meta">
+                                <span>台球</span>
+                                <span>5小时前</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <!-- 表格部分 -->
+            <div class="footer-table">
+                <h3><i class="fas fa-user-graduate"></i> 项目成员信息(小组名称为:4)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>班级</th>
+                            <th>负责人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>202511076</td>
+                            <td>邓剑承</td>
+                            <td>机电02</td>
+                            <td>邓剑承</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>202511642</td>
+                            <td>刘释聪</td>
+                            <td>机电02</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>202511001</td>
+                            <td>施富康</td>
+                            <td>机电02</td>
+                            <td></td>
+                        </tr>
+                       
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <i class="fas fa-running"></i>
+                    <span>体育导航</span>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 全民体育 - 体育导航平台. 保留所有权利.</p>
+                    <p>本网站为教育项目，部分图片来源于网络</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                    <a href="#"><i class="fas fa-question-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- 脚本 -->
+    <script src="../js/01.js"></script>
+    <script src="../js/home.js"></script>
+</body>
+</html>

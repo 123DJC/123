@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台球世界 - 全民体育</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/台球.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部进度条 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 头部导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo区域 -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>台球世界</h1>
+                        <p>精准 · 策略 · 艺术</p>
+                    </div>
+                </div>
+
+                <!-- 导航菜单 -->
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="羽毛球.html" class="nav-link"><i class="fas fa-feather-alt"></i> 羽毛球</a></li>
+                    <li><a href="篮球.html" class="nav-link"><i class="fas fa-basketball-ball"></i> 篮球</a></li>
+                    <li><a href="台球.html" class="nav-link active"><i class="fas fa-circle"></i> 台球</a></li>
+                    <li><a href="排球.html" class="nav-link"><i class="fas fa-volleyball-ball"></i> 排球</a></li>
+                    <li><a href="足球.html" class="nav-link"><i class="fas fa-futbol"></i> 足球</a></li>
+                       <li><a href="../docs/sports-guide.pdf" class="nav-link"><i class="fas fa-file-pdf"></i> 报告 </a></li>
+                </ul>
+
+                <!-- 搜索和用户功能 -->
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索台球资讯...">
+                    </div>
+                    <a href="登录.html">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user"></i> 登录/注册
+                        </button>
+                    </a>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">台球艺术</h2>
+                <h3 class="hero-subtitle">感受精准与策略的魅力</h3>
+                <p class="hero-description">台球不仅是一项运动，更是一种思维艺术。在这里，了解台球的历史，认识台球明星，掌握最新赛事资讯。</p>
+                <div class="hero-buttons">
+                    <a href="#history" class="btn btn-hero">
+                        <i class="fas fa-history"></i> 了解历史
+                    </a>
+                    <a href="#stars" class="btn btn-hero-outline">
+                        <i class="fas fa-star"></i> 认识明星
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="../image/台球.webp" alt="台球运动">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <!-- 台球历史部分 -->
+        <section id="history" class="section">
+            <div class="section-header">
+                <h2 class="section-title">台球发展史</h2>
+                <p class="section-subtitle">从贵族娱乐到全球运动</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="history-cards">
+                <div class="history-card">
+                    <div class="history-year">15世纪</div>
+                    <div class="history-content">
+                        <h3>台球起源</h3>
+                        <p>台球运动起源于15世纪的欧洲，最初是在户外地面上进行的类似槌球的游戏。</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-year">17世纪</div>
+                    <div class="history-content">
+                        <h3>贵族运动时代</h3>
+                        <p>台球在法国和英国贵族中流行起来，游戏开始有明确的规则。</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-year">19世纪</div>
+                    <div class="history-content">
+                        <h3>技术革新</h3>
+                        <p>橡胶边条和优质台呢的应用使台球运动更加精确，台球从贵族运动逐渐向大众普及。</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-year">20世纪</div>
+                    <div class="history-content">
+                        <h3>职业化发展</h3>
+                        <p>世界锦标赛和职业联赛相继成立，电视转播使台球运动更加普及。</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-year">21世纪</div>
+                    <div class="history-content">
+                        <h3>全球化时代</h3>
+                        <p>台球在全球范围内普及，中国等亚洲国家成为台球运动的新兴力量。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 台球明星部分 -->
+        <section id="stars" class="section">
+            <div class="section-header">
+                <h2 class="section-title">台球明星</h2>
+                <p class="section-subtitle">斯诺克与九球的传奇人物</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="stars-container">
+                <!-- 罗尼·奥沙利文 -->
+                <div class="star-card" data-player="1">
+                    <div class="star-image">
+                        <img src="../image/奥沙利文.png" alt="罗尼·奥沙利文">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 英格兰
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">罗尼·奥沙利文</h3>
+                        <p class="star-title">"火箭"</p>
+                        <p class="star-desc">斯诺克历史上最具天赋的选手，以出杆速度快、击球精准和创造性打法闻名。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">7</span>
+                                <span class="stat-label">世界冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">满分杆</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 斯蒂芬·亨德利 -->
+                <div class="star-card" data-player="2">
+                    <div class="star-image">
+                        <img src="../image/亨得利.jpg" alt="斯蒂芬·亨德利">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 苏格兰
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">斯蒂芬·亨德利</h3>
+                        <p class="star-title">"台球皇帝"</p>
+                        <p class="star-desc">斯诺克历史上最成功的选手之一，以冷静的比赛风格和卓越的技术著称。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">7</span>
+                                <span class="stat-label">世界冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">36</span>
+                                <span class="stat-label">排名赛冠军</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 潘晓婷 -->
+                <div class="star-card" data-player="3">
+                    <div class="star-image">
+                        <img src="../image/潘晓婷.jpg" alt="潘晓婷">
+                        <div class="star-country">
+                            <i class="fas fa-flag"></i> 中国
+                        </div>
+                    </div>
+                    <div class="star-content">
+                        <h3 class="star-name">潘晓婷</h3>
+                        <p class="star-title">"九球天后"</p>
+                        <p class="star-desc">中国最杰出的女子台球选手，以精准的击球和优雅的台球风格受到广泛赞誉。</p>
+                        <div class="star-stats">
+                            <div class="stat">
+                                <span class="stat-value">10</span>
+                                <span class="stat-label">世界冠军</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">1</span>
+                                <span class="stat-label">亚运金牌</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术特点 -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">台球技术特点</h2>
+                <p class="section-subtitle">精准、策略与心理的完美结合</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>极致精准</h3>
+                    <p>台球要求毫米级的击球精度，控制母球的走位至关重要。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chess-board"></i>
+                    </div>
+                    <h3>战略思维</h3>
+                    <p>需要精密的计算、出色的空间想象力和多杆布局的战略思维。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>心理素质</h3>
+                    <p>需要在压力下保持冷静，做出正确的战术选择。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <h3>细腻手感</h3>
+                    <p>需要细腻的手感和对力量的精妙控制。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <!-- 表格部分 -->
+            <div class="footer-table">
+                <h3><i class="fas fa-table"></i> 负责人信息表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>班级</th>
+                            <th>台球水平</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>202511642</td>
+                            <td>施富康</td>
+                            <td>机电02</td>
+                            <td>业余高手</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <i class="fas fa-circle"></i>
+                    <span>台球世界</span>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 全民体育 - 台球世界. 保留所有权利.</p>
+                    <p>本网站内容仅供参考，部分图片来源于网络</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- 脚本 -->
+    <script src="../js/台球.js"></script>
+</body>
+</html>
